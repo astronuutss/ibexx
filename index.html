@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS ARENA, turnamen e-sport Mobile Legends, Valorant, dan Dota 2 dengan total hadiah Rp75 juta.">
+  <title>NEXUS ARENA | Turnamen E-Sport</title>
+
+  <!-- Ikon tab browser -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+
+  <!-- Font dari Google Fonts: Chakra Petch (judul) & Plus Jakarta Sans (teks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+  <!-- File CSS utama (dipakai semua halaman) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <nav class="container nav-inner" aria-label="Navigasi utama">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="" width="36" height="36">
+        <span class="brand-name">NEXUS ARENA</span>
+      </a>
+
+      <!-- Tombol hamburger, hanya muncul di layar kecil -->
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="daftar.html" class="nav-link">Pendaftaran</a></li>
+        <li><a href="peserta.html" class="nav-link">Peserta</a></li>
+        <li><a href="jadwal.html" class="nav-link">Jadwal &amp; klasemen</a></li>
+        <li class="nav-cta"><a href="daftar.html" class="btn btn-primary btn-sm">Daftar sekarang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="heroJudul">
+      <!-- Dekorasi lantai arena (grid perspektif) -->
+      <div class="hero-floor" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-content hud-frame">
+          <p class="hero-kicker">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Pendaftaran season 1 dibuka sampai <strong id="batasDaftar">20 Desember 2026</strong></span>
+          </p>
+          <h1 class="hero-title" id="heroJudul">NEXUS<br>ARENA</h1>
+          <p class="hero-desc">
+            Turnamen e-sport antarkomunitas dan kampus se-Banten. Tiga game, 48 slot tim,
+            dan grand final yang dimainkan langsung di atas panggung di Serang.
+          </p>
+          <div class="hero-actions">
+            <a href="daftar.html" class="btn btn-primary btn-lg">Daftar sekarang</a>
+            <a href="jadwal.html" class="btn btn-ghost btn-lg">Lihat jadwal</a>
+          </div>
+        </div>
+
+        <!-- Hitung mundur grand final (diisi oleh main.js) -->
+        <aside class="countdown-panel" aria-label="Hitung mundur grand final">
+          <p class="countdown-label">Grand final dimulai dalam</p>
+          <div class="countdown" id="countdown">
+            <div class="cd-unit"><span class="cd-value" id="cdHari">00</span><span class="cd-name">hari</span></div>
+            <div class="cd-unit"><span class="cd-value" id="cdJam">00</span><span class="cd-name">jam</span></div>
+            <div class="cd-unit"><span class="cd-value" id="cdMenit">00</span><span class="cd-name">menit</span></div>
+            <div class="cd-unit"><span class="cd-value" id="cdDetik">00</span><span class="cd-name">detik</span></div>
+          </div>
+          <p class="countdown-meta">Minggu, 10 Januari 2027 pukul 10.00 WIB di Serang, Banten</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= INFO BAR (statistik turnamen) ================= -->
+    <section class="info-bar" aria-label="Ringkasan turnamen">
+      <div class="container">
+        <div class="info-bar-inner">
+          <div class="info-item">
+            <p class="info-value"><span id="statPeserta">0</span><small>/<span id="statKuota">48</span></small></p>
+            <p class="info-label">tim sudah terdaftar</p>
+            <div class="progress" aria-hidden="true"><div class="progress-fill" id="statProgress"></div></div>
+          </div>
+          <div class="info-item">
+            <p class="info-value" id="statHadiah">Rp75.000.000</p>
+            <p class="info-label">total hadiah untuk tiga game</p>
+          </div>
+          <div class="info-item">
+            <p class="info-value" id="statGame">3</p>
+            <p class="info-label">game dipertandingkan</p>
+          </div>
+          <div class="info-item">
+            <p class="info-value">8 Des – 10 Jan</p>
+            <p class="info-label">periode turnamen 2026/2027</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAME YANG DIPERTANDINGKAN ================= -->
+    <section class="section" id="game" aria-labelledby="judulGame">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="judulGame">Game yang dipertandingkan</h2>
+          <p class="section-desc">
+            Setiap game punya 16 slot tim dan hadiah sendiri. Slot diisi sesuai urutan pendaftaran,
+            jadi tim yang mendaftar lebih awal pasti dapat tempat.
+          </p>
+        </header>
+
+        <!-- Kartu game dibuat otomatis oleh main.js dari array DAFTAR_GAME -->
+        <div class="game-grid" id="gameGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= INFORMASI TURNAMEN ================= -->
+    <section class="section section-alt" id="informasi" aria-labelledby="judulInfo">
+      <div class="container info-layout">
+        <div>
+          <header class="section-head">
+            <h2 class="section-title" id="judulInfo">Informasi turnamen</h2>
+            <p class="section-desc">Empat tahap dari pendaftaran sampai juara diumumkan.</p>
+          </header>
+
+          <ol class="timeline">
+            <li class="timeline-item is-active">
+              <span class="timeline-num">1</span>
+              <div>
+                <h3>Pendaftaran tim</h3>
+                <p class="timeline-date">1–20 Desember 2026</p>
+                <p>Daftar online lewat halaman pendaftaran. Gratis, tanpa biaya registrasi.</p>
+              </div>
+            </li>
+            <li class="timeline-item is-active">
+              <span class="timeline-num">2</span>
+              <div>
+                <h3>Kualifikasi online (fase grup)</h3>
+                <p class="timeline-date">8–22 Desember 2026</p>
+                <p>Sistem round robin. Dua tim teratas dari setiap grup lolos ke playoff.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-num">3</span>
+              <div>
+                <h3>Playoff</h3>
+                <p class="timeline-date">3–4 Januari 2027</p>
+                <p>Eliminasi tunggal, setiap pertandingan best of 3.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-num">4</span>
+              <div>
+                <h3>Grand final LAN</h3>
+                <p class="timeline-date">10 Januari 2027</p>
+                <p>Dimainkan offline di Serang, Banten, dengan format best of 5.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="info-side">
+          <article class="panel">
+            <h3 class="panel-title">Hadiah untuk setiap game</h3>
+            <!-- Baris hadiah diisi oleh main.js dari object TURNAMEN -->
+            <table class="prize-table">
+              <caption class="sr-only">Pembagian hadiah per game</caption>
+              <tbody id="tabelHadiah"></tbody>
+            </table>
+          </article>
+
+          <article class="panel">
+            <h3 class="panel-title">Peraturan utama</h3>
+            <ul class="rule-list">
+              <li>Satu tim berisi 5 pemain: 1 kapten dan 4 anggota.</li>
+              <li>Nama tim tidak boleh sama dengan tim yang sudah terdaftar.</li>
+              <li>Setiap pemain hanya boleh bermain untuk satu tim.</li>
+              <li>Kapten wajib aktif di WhatsApp untuk koordinasi jadwal.</li>
+              <li>Tim yang terlambat lebih dari 15 menit dinyatakan kalah WO.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AJAKAN MENDAFTAR ================= -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2 class="cta-title">Timmu sudah siap bertanding?</h2>
+            <p>Pendaftaran cuma butuh dua menit. Sisa slot saat ini: <strong id="ctaSlot">48</strong> tim.</p>
+          </div>
+          <a href="daftar.html" class="btn btn-primary btn-lg">Daftarkan tim</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo.svg" alt="" width="32" height="32">
+          <span class="brand-name">NEXUS ARENA</span>
+        </a>
+        <p>Website pengelolaan turnamen e-sport: pendaftaran tim, daftar peserta, jadwal, dan klasemen.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Halaman</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="daftar.html">Pendaftaran</a></li>
+          <li><a href="peserta.html">Peserta</a></li>
+          <li><a href="jadwal.html">Jadwal &amp; klasemen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Proyek UAS</h2>
+        <ul class="footer-links">
+          <li>Muhamad Ibnu Wijaya (absen 18)</li>
+          <li>Pemrograman Web 1</li>
+          <li>Universitas Pamulang Kampus Serang</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span class="tahun-sekarang">2026</span> NEXUS ARENA. Dibuat untuk UAS Pemrograman Web 1.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript utama (data, navbar, LocalStorage, fitur beranda) -->
+  <script src="js/main.js"></script>
+</body>
+</html>

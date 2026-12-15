@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jadwal pertandingan dan klasemen fase grup NEXUS ARENA.">
+  <title>Jadwal &amp; Klasemen | NEXUS ARENA</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <nav class="container nav-inner" aria-label="Navigasi utama">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="" width="36" height="36">
+        <span class="brand-name">NEXUS ARENA</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="daftar.html" class="nav-link">Pendaftaran</a></li>
+        <li><a href="peserta.html" class="nav-link">Peserta</a></li>
+        <li><a href="jadwal.html" class="nav-link">Jadwal &amp; klasemen</a></li>
+        <li class="nav-cta"><a href="daftar.html" class="btn btn-primary btn-sm">Daftar sekarang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= JUDUL HALAMAN ================= -->
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">Jadwal &amp; klasemen</h1>
+        <p class="page-desc">
+          Pertandingan kualifikasi online fase grup. Semua waktu dalam WIB.
+          Data di halaman ini adalah data contoh.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= JADWAL PERTANDINGAN ================= -->
+    <section class="section section-tight" aria-labelledby="judulJadwal">
+      <div class="container">
+        <h2 class="sr-only" id="judulJadwal">Jadwal pertandingan</h2>
+
+        <!-- Filter: tombol dibuat oleh jadwal.js -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <p class="filter-label" id="labelFilterGame">Game</p>
+            <div class="chip-group" id="filterGameJadwal" role="group" aria-labelledby="labelFilterGame"></div>
+          </div>
+          <div class="filter-group">
+            <p class="filter-label" id="labelFilterStatus">Status</p>
+            <div class="chip-group" id="filterStatusJadwal" role="group" aria-labelledby="labelFilterStatus"></div>
+          </div>
+        </div>
+
+        <!-- Daftar pertandingan dikelompokkan per tanggal (dibuat oleh jadwal.js) -->
+        <div id="daftarPertandingan" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= KLASEMEN ================= -->
+    <section class="section section-alt" id="klasemen" aria-labelledby="judulKlasemen">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="judulKlasemen">Klasemen fase grup</h2>
+          <p class="section-desc">
+            Menang dapat 3 poin, kalah 0 poin. Klasemen dihitung otomatis dari pertandingan
+            yang sudah selesai. Jika poin sama, peringkat ditentukan oleh selisih skor.
+          </p>
+        </header>
+
+        <div class="chip-group chip-group-klasemen" id="tabKlasemen" role="group" aria-label="Pilih game klasemen"></div>
+
+        <div class="table-wrap panel">
+          <table class="data-table standings-table">
+            <caption class="sr-only" id="captionKlasemen">Klasemen</caption>
+            <thead>
+              <tr>
+                <th scope="col">Peringkat</th>
+                <th scope="col">Tim</th>
+                <th scope="col" class="num">Main</th>
+                <th scope="col" class="num">Menang</th>
+                <th scope="col" class="num">Kalah</th>
+                <th scope="col" class="num">Selisih</th>
+                <th scope="col" class="num">Poin</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyKlasemen"></tbody>
+          </table>
+        </div>
+        <p class="legend"><span class="legend-swatch" aria-hidden="true"></span>Dua tim teratas lolos ke playoff.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo.svg" alt="" width="32" height="32">
+          <span class="brand-name">NEXUS ARENA</span>
+        </a>
+        <p>Website pengelolaan turnamen e-sport: pendaftaran tim, daftar peserta, jadwal, dan klasemen.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Halaman</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="daftar.html">Pendaftaran</a></li>
+          <li><a href="peserta.html">Peserta</a></li>
+          <li><a href="jadwal.html">Jadwal &amp; klasemen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Proyek UAS</h2>
+        <ul class="footer-links">
+          <li>Muhamad Ibnu Wijaya (absen 18)</li>
+          <li>Pemrograman Web 1</li>
+          <li>Universitas Pamulang Kampus Serang</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span class="tahun-sekarang">2026</span> NEXUS ARENA. Dibuat untuk UAS Pemrograman Web 1.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/jadwal.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar tim peserta turnamen NEXUS ARENA.">
+  <title>Daftar Peserta | NEXUS ARENA</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <nav class="container nav-inner" aria-label="Navigasi utama">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="" width="36" height="36">
+        <span class="brand-name">NEXUS ARENA</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="daftar.html" class="nav-link">Pendaftaran</a></li>
+        <li><a href="peserta.html" class="nav-link">Peserta</a></li>
+        <li><a href="jadwal.html" class="nav-link">Jadwal &amp; klasemen</a></li>
+        <li class="nav-cta"><a href="daftar.html" class="btn btn-primary btn-sm">Daftar sekarang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= JUDUL HALAMAN ================= -->
+    <section class="page-header">
+      <div class="container page-header-row">
+        <div>
+          <h1 class="page-title">Daftar peserta</h1>
+          <p class="page-desc">Semua tim yang sudah mendaftar. Data diambil dari LocalStorage browser ini.</p>
+        </div>
+        <a href="daftar.html" class="btn btn-primary">Daftarkan tim</a>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+
+        <!-- Ringkasan jumlah peserta (diisi oleh peserta.js) -->
+        <div class="count-strip" id="ringkasanPeserta" aria-live="polite"></div>
+
+        <!-- Kotak pencarian & filter (logikanya memakai jQuery) -->
+        <div class="toolbar" id="toolbar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <label for="cariTim" class="sr-only">Cari berdasarkan nama tim</label>
+            <input type="search" id="cariTim" placeholder="Cari nama tim" autocomplete="off">
+          </div>
+          <label for="filterGame" class="sr-only">Saring berdasarkan game</label>
+          <select id="filterGame">
+            <option value="semua">Semua game</option>
+          </select>
+          <p class="toolbar-info" id="infoHasil" aria-live="polite">Menampilkan 0 dari 0 tim</p>
+        </div>
+
+        <!-- Tabel peserta -->
+        <div class="table-wrap panel" id="wadahTabel">
+          <table class="data-table table-stack" id="tabelPeserta">
+            <caption class="sr-only">Tabel tim peserta turnamen</caption>
+            <thead>
+              <tr>
+                <th scope="col">No. peserta</th>
+                <th scope="col">Nama tim</th>
+                <th scope="col">Kapten</th>
+                <th scope="col">Game</th>
+                <th scope="col">Email</th>
+                <th scope="col">Terdaftar</th>
+                <th scope="col" class="th-aksi">Aksi</th>
+              </tr>
+            </thead>
+            <!-- Baris tabel dibuat oleh peserta.js -->
+            <tbody id="tbodyPeserta"></tbody>
+          </table>
+
+          <!-- Tampil jika pencarian tidak menemukan hasil -->
+          <div class="empty-state" id="hasilKosong" hidden>
+            <h2 class="empty-title">Tidak ada tim yang cocok</h2>
+            <p>Tidak ada nama tim yang mengandung "<span id="kataKunciKosong"></span>". Periksa ejaan atau ubah pilihan game.</p>
+            <button type="button" class="btn btn-ghost" id="btnResetCari">Hapus pencarian</button>
+          </div>
+        </div>
+
+        <!-- Tampil jika belum ada peserta sama sekali -->
+        <div class="empty-state panel" id="belumAdaPeserta" hidden>
+          <h2 class="empty-title">Belum ada tim terdaftar</h2>
+          <p>Tim yang mendaftar lewat halaman pendaftaran akan muncul di sini.</p>
+          <div class="empty-actions">
+            <a href="daftar.html" class="btn btn-primary">Daftarkan tim</a>
+            <button type="button" class="btn btn-ghost" id="btnDataContoh">Muat 6 tim contoh</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= MODAL DETAIL TIM ================= -->
+  <div class="modal" id="modalDetail" role="dialog" aria-modal="true" aria-labelledby="detailJudul">
+    <div class="modal-backdrop" data-tutup-modal></div>
+    <div class="modal-box">
+      <h2 class="modal-title" id="detailJudul">Detail tim</h2>
+      <dl class="summary-list" id="detailIsi"></dl>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" data-tutup-modal>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo.svg" alt="" width="32" height="32">
+          <span class="brand-name">NEXUS ARENA</span>
+        </a>
+        <p>Website pengelolaan turnamen e-sport: pendaftaran tim, daftar peserta, jadwal, dan klasemen.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Halaman</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="daftar.html">Pendaftaran</a></li>
+          <li><a href="peserta.html">Peserta</a></li>
+          <li><a href="jadwal.html">Jadwal &amp; klasemen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Proyek UAS</h2>
+        <ul class="footer-links">
+          <li>Muhamad Ibnu Wijaya (absen 18)</li>
+          <li>Pemrograman Web 1</li>
+          <li>Universitas Pamulang Kampus Serang</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span class="tahun-sekarang">2026</span> NEXUS ARENA. Dibuat untuk UAS Pemrograman Web 1.</p>
+    </div>
+  </footer>
+
+  <!-- jQuery dari CDN resmi (wajib dimuat SEBELUM peserta.js) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/peserta.js"></script>
+</body>
+</html>

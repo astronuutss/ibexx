@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#5FB3A3" stroke-width="3" stroke-linecap="round">
+  <!-- Ikon crosshair (ikon umum, bukan logo resmi game) -->
+  <circle cx="24" cy="24" r="13"/>
+  <path d="M24 5v9M24 34v9M5 24h9M34 24h9"/>
+  <circle cx="24" cy="24" r="2" fill="#5FB3A3" stroke="none"/>
+</svg>

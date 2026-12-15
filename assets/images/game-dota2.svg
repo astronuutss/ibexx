@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#E9BB6E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Ikon menara benteng (ikon umum, bukan logo resmi game) -->
+  <path d="M12 42V17h5v-6h5v6h4v-6h5v6h5v25Z"/>
+  <path d="M20 42v-8a4 4 0 0 1 8 0v8"/>
+  <path d="M8 42h32"/>
+</svg>

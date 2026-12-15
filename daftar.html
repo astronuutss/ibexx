@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulir pendaftaran tim turnamen NEXUS ARENA.">
+  <title>Pendaftaran Tim | NEXUS ARENA</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <nav class="container nav-inner" aria-label="Navigasi utama">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="" width="36" height="36">
+        <span class="brand-name">NEXUS ARENA</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="daftar.html" class="nav-link">Pendaftaran</a></li>
+        <li><a href="peserta.html" class="nav-link">Peserta</a></li>
+        <li><a href="jadwal.html" class="nav-link">Jadwal &amp; klasemen</a></li>
+        <li class="nav-cta"><a href="daftar.html" class="btn btn-primary btn-sm">Daftar sekarang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= JUDUL HALAMAN ================= -->
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">Pendaftaran tim</h1>
+        <p class="page-desc">
+          Isi data tim dengan lengkap. Semua kolom wajib diisi, dan nama tim harus berbeda
+          dari tim yang sudah terdaftar.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container form-layout">
+
+        <!-- ================= FORMULIR PENDAFTARAN =================
+             novalidate: validasi bawaan browser dimatikan,
+             karena validasi dilakukan sendiri oleh daftar.js -->
+        <form class="panel form-card" id="formDaftar" novalidate>
+
+          <fieldset class="form-section">
+            <legend>Data tim</legend>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="namaTim">Nama tim</label>
+                <input type="text" id="namaTim" name="namaTim" maxlength="30" placeholder="Contoh: Garuda Phantom" autocomplete="off" aria-describedby="error-namaTim">
+                <p class="error-msg" id="error-namaTim" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="game">Pilihan game</label>
+                <!-- Pilihan game diisi otomatis oleh daftar.js dari array DAFTAR_GAME -->
+                <select id="game" name="game" aria-describedby="error-game">
+                  <option value="">Pilih game</option>
+                </select>
+                <p class="error-msg" id="error-game" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Kapten tim</legend>
+            <div class="form-grid">
+              <div class="form-field form-field-full">
+                <label for="namaKapten">Nama kapten</label>
+                <input type="text" id="namaKapten" name="namaKapten" maxlength="40" placeholder="Nama lengkap kapten" autocomplete="name" aria-describedby="error-namaKapten">
+                <p class="error-msg" id="error-namaKapten" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="email">Email kapten</label>
+                <input type="email" id="email" name="email" maxlength="60" placeholder="kapten@gmail.com" autocomplete="email" aria-describedby="error-email">
+                <p class="error-msg" id="error-email" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="whatsapp">Nomor WhatsApp</label>
+                <input type="tel" id="whatsapp" name="whatsapp" maxlength="20" placeholder="081234567890" autocomplete="tel" inputmode="tel" aria-describedby="hint-whatsapp error-whatsapp">
+                <p class="field-hint" id="hint-whatsapp">Awali dengan 08 atau +62, 10–13 digit.</p>
+                <p class="error-msg" id="error-whatsapp" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Anggota tim</legend>
+            <p class="field-hint">Tulis nama 4 anggota selain kapten. Nama tidak boleh ada yang sama.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="anggota1">Anggota 1</label>
+                <input type="text" id="anggota1" name="anggota1" maxlength="40" placeholder="Nama anggota" autocomplete="off" aria-describedby="error-anggota1">
+                <p class="error-msg" id="error-anggota1" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="anggota2">Anggota 2</label>
+                <input type="text" id="anggota2" name="anggota2" maxlength="40" placeholder="Nama anggota" autocomplete="off" aria-describedby="error-anggota2">
+                <p class="error-msg" id="error-anggota2" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="anggota3">Anggota 3</label>
+                <input type="text" id="anggota3" name="anggota3" maxlength="40" placeholder="Nama anggota" autocomplete="off" aria-describedby="error-anggota3">
+                <p class="error-msg" id="error-anggota3" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="anggota4">Anggota 4</label>
+                <input type="text" id="anggota4" name="anggota4" maxlength="40" placeholder="Nama anggota" autocomplete="off" aria-describedby="error-anggota4">
+                <p class="error-msg" id="error-anggota4" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-check">
+            <input type="checkbox" id="setuju" name="setuju" aria-describedby="error-setuju">
+            <label for="setuju">Saya sudah membaca peraturan turnamen dan menyetujuinya.</label>
+          </div>
+          <p class="error-msg error-check" id="error-setuju" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button type="reset" class="btn btn-ghost">Kosongkan form</button>
+            <button type="submit" class="btn btn-primary">Daftarkan tim</button>
+          </div>
+        </form>
+
+        <!-- ================= INFORMASI SAMPING ================= -->
+        <aside class="form-aside">
+          <article class="panel">
+            <h2 class="panel-title">Sisa slot per game</h2>
+            <!-- Diisi oleh daftar.js -->
+            <ul class="slot-list" id="slotList"></ul>
+          </article>
+          <article class="panel">
+            <h2 class="panel-title">Sebelum mendaftar</h2>
+            <ul class="rule-list">
+              <li>Pastikan email dan WhatsApp kapten aktif. Panitia mengirim jadwal ke kontak ini.</li>
+              <li>Satu tim hanya boleh ikut satu game.</li>
+              <li>Data tersimpan di browser ini (LocalStorage) dan bisa dilihat di halaman Peserta.</li>
+            </ul>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= MODAL PENDAFTARAN BERHASIL ================= -->
+  <div class="modal" id="modalSukses" role="dialog" aria-modal="true" aria-labelledby="modalSuksesJudul">
+    <div class="modal-backdrop" data-tutup-modal></div>
+    <div class="modal-box">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h2 class="modal-title" id="modalSuksesJudul">Tim berhasil didaftarkan</h2>
+      <p class="modal-text" id="modalSuksesPesan"></p>
+      <dl class="summary-list" id="modalSuksesRingkasan"></dl>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-tutup-modal>Daftarkan tim lain</button>
+        <a href="peserta.html" class="btn btn-primary">Lihat daftar peserta</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo.svg" alt="" width="32" height="32">
+          <span class="brand-name">NEXUS ARENA</span>
+        </a>
+        <p>Website pengelolaan turnamen e-sport: pendaftaran tim, daftar peserta, jadwal, dan klasemen.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Halaman</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="daftar.html">Pendaftaran</a></li>
+          <li><a href="peserta.html">Peserta</a></li>
+          <li><a href="jadwal.html">Jadwal &amp; klasemen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Proyek UAS</h2>
+        <ul class="footer-links">
+          <li>Muhamad Ibnu Wijaya (absen 18)</li>
+          <li>Pemrograman Web 1</li>
+          <li>Universitas Pamulang Kampus Serang</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span class="tahun-sekarang">2026</span> NEXUS ARENA. Dibuat untuk UAS Pemrograman Web 1.</p>
+    </div>
+  </footer>
+
+  <!-- main.js dimuat lebih dulu karena berisi data & fungsi bersama -->
+  <script src="js/main.js"></script>
+  <script src="js/daftar.js"></script>
+</body>
+</html>
